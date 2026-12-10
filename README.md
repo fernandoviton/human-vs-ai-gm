@@ -79,7 +79,7 @@ Every answer is in `data/evals.json`. A model has no tools and never sees a prob
 - A model gets the form as text with every choice listed at once. On the page, some appear only after you pick a kind of ruling.
 - The page won't lock in half a ruling. A model that gives one gets the same hint, up to twice. None needed it.
 
-These scores aren't D20 Bench results and can't be compared with them: choosing from a short list is easier than ruling from scratch.
+These scores aren't D20 Bench results and can't be compared with them: its models pick from a longer menu, inside a much bigger prompt. Picking from a menu is a weak test of a game master either way: see [what we learned](docs/learnings.md).
 
 To run it again, with the Claude Code CLI signed in (it uses your plan, about 30 calls a model): move `data/evals.json` away, run `node scripts/eval.mjs`, then `node scripts/build.mjs`. To add a model: `--models <model id>`.
 

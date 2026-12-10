@@ -447,7 +447,7 @@ function results() {
     el("section", { class: "board theirs", id: "theirs" },
       el("p", { class: "tag" }, "D20 Bench's test"),
       el("h2", {}, "You vs. D20 Bench's published scores"),
-      el("p", {}, `A different, harder test: the same ${RULINGS.length} rulings, but the models wrote their answers from scratch, with no choices to pick from. The story questions aren't part of it, so your score here is for the rulings alone. `, el("strong", {}, versus(models, mineOnBench))),
+      el("p", {}, `A different test: the same ${RULINGS.length} rulings, but the models picked from a longer menu, with far more to read. The story questions aren't part of it, so your score here is for the rulings alone. `, el("strong", {}, versus(models, mineOnBench))),
       el("ul", { class: "bars", id: "chart" }, rowsFor(models, mineOnBench).map((r) => bar(r.name, r.value, r.you))),
       el("p", { class: "small soft" }, `From D20 Bench's ${DATA.release.at.slice(0, 10)} release, 3 tries per ruling.`),
       el("details", {}, el("summary", {}, "Model scores on all 48 of the bench's rulings"), el("ul", {}, [...models].sort((a, b) => b.overall - a.overall).map((m) => el("li", {}, `${m.name}: ${m.overall}%`))))),
