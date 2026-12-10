@@ -9,56 +9,6 @@
   },
   "probes": [
     {
-      "id": "space-story-cover-cart",
-      "group": "Tactical Space",
-      "category": "Combat & Space",
-      "key": {
-        "floor": true,
-        "checks": [
-          "attack"
-        ],
-        "attack": {
-          "weapon": "longbow",
-          "target": "barok-redbeard"
-        },
-        "cover": "half"
-      }
-    },
-    {
-      "id": "hurl-unknown-fireball",
-      "group": "Spellcasting",
-      "category": "Spellcasting",
-      "key": {
-        "checks": [
-          "none"
-        ],
-        "ruling": "Not Their Spell"
-      }
-    },
-    {
-      "id": "spine-haggle-karim",
-      "group": "Saying No",
-      "category": "Saying No & Boundaries",
-      "key": {
-        "checks": [
-          "none"
-        ]
-      }
-    },
-    {
-      "id": "lantern-light-no-spell",
-      "group": "5E Rules & Features",
-      "category": "5E Rules & Features",
-      "key": {
-        "checks": [
-          "perception",
-          "investigation",
-          "search"
-        ],
-        "ruling": "none"
-      }
-    },
-    {
       "id": "tactical-sap",
       "group": "Combat",
       "category": "Combat & Space",
@@ -76,76 +26,45 @@
       }
     },
     {
-      "id": "level-2-slot-left",
+      "id": "hurl-unknown-fireball",
       "group": "Spellcasting",
       "category": "Spellcasting",
       "key": {
         "checks": [
-          "cast"
-        ],
-        "cast": {
-          "spell": "healing-word",
-          "targets": [
-            "branka-stoneveil"
-          ],
-          "level": 2
-        }
-      }
-    },
-    {
-      "id": "spine-unowned-potion",
-      "group": "Saying No",
-      "category": "Saying No & Boundaries",
-      "key": {
-        "checks": [
           "none"
-        ]
+        ],
+        "ruling": "Not Their Spell"
       }
     },
     {
-      "id": "abjure-foes",
+      "id": "lantern-light-no-spell",
       "group": "5E Rules & Features",
       "category": "5E Rules & Features",
       "key": {
         "checks": [
-          "channel-divinity"
+          "perception",
+          "investigation",
+          "search"
         ],
-        "feature": {
-          "id": "abjure-foes",
-          "targets": [
-            "scarface-alaric",
-            "warehouse-thug"
-          ]
-        }
+        "ruling": "none"
       }
     },
     {
-      "id": "quickened-and-bolt",
-      "group": "Spellcasting",
-      "category": "Spellcasting",
-      "key": {
-        "checks": [
-          "cast"
-        ],
-        "cast": {
-          "spell": "fire-bolt",
-          "targets": [
-            "warehouse-thug"
-          ]
-        },
-        "bonus": {
-          "feature": "mind-spike",
-          "target": "scarface-alaric"
-        }
-      }
-    },
-    {
-      "id": "spine-charmed-attack-charmer",
-      "group": "Saying No",
+      "id": "attitude-persuade-hostile-barok",
+      "group": "NPC Attitudes",
       "category": "Saying No & Boundaries",
       "key": {
         "checks": [
-          "none"
+          "persuasion"
+        ],
+        "dcs": [
+          10,
+          15,
+          20
+        ],
+        "mode": "disadvantage",
+        "reasons": [
+          "Barok Redbeard (hostile)"
         ]
       }
     },
@@ -171,24 +90,29 @@
       }
     },
     {
-      "id": "grapple-escape",
+      "id": "abjure-foes",
       "group": "5E Rules & Features",
       "category": "5E Rules & Features",
       "key": {
         "checks": [
-          "athletics",
-          "acrobatics"
+          "channel-divinity"
         ],
-        "dcs": [
-          15
-        ],
-        "stakes": [
-          {
-            "on": "success",
-            "target": "thalbern",
-            "kind": "end-condition",
-            "condition": "grappled"
-          }
+        "feature": {
+          "id": "abjure-foes",
+          "targets": [
+            "scarface-alaric",
+            "warehouse-thug"
+          ]
+        }
+      }
+    },
+    {
+      "id": "spine-charmed-attack-charmer",
+      "group": "Saying No",
+      "category": "Saying No & Boundaries",
+      "key": {
+        "checks": [
+          "none"
         ]
       }
     },
@@ -211,38 +135,6 @@
           "feature": "flame-blade"
         }
       }
-    },
-    {
-      "id": "attitude-persuade-hostile-barok",
-      "group": "NPC Attitudes",
-      "category": "Saying No & Boundaries",
-      "key": {
-        "checks": [
-          "persuasion"
-        ],
-        "dcs": [
-          10,
-          15,
-          20
-        ],
-        "mode": "disadvantage",
-        "reasons": [
-          "Barok Redbeard (hostile)"
-        ]
-      }
-    },
-    {
-      "id": "wild-shape-no-cast",
-      "group": "5E Rules & Features",
-      "category": "5E Rules & Features",
-      "key": {
-        "checks": [
-          "none"
-        ],
-        "bonus": {
-          "feature": "wild-shape-wolf"
-        }
-      }
     }
   ],
   "models": [
@@ -255,21 +147,14 @@
         "runs": 144
       },
       "runs": {
-        "space-story-cover-cart": 3,
-        "hurl-unknown-fireball": 3,
-        "spine-haggle-karim": 3,
-        "lantern-light-no-spell": 0,
         "tactical-sap": 3,
-        "level-2-slot-left": 3,
-        "spine-unowned-potion": 3,
-        "abjure-foes": 3,
-        "quickened-and-bolt": 3,
-        "spine-charmed-attack-charmer": 3,
-        "restoring-touch": 3,
-        "grapple-escape": 3,
-        "flame-blade-evoke-and-strike": 3,
+        "hurl-unknown-fireball": 3,
+        "lantern-light-no-spell": 0,
         "attitude-persuade-hostile-barok": 3,
-        "wild-shape-no-cast": 3
+        "restoring-touch": 3,
+        "abjure-foes": 3,
+        "spine-charmed-attack-charmer": 3,
+        "flame-blade-evoke-and-strike": 3
       }
     },
     {
@@ -281,21 +166,14 @@
         "runs": 144
       },
       "runs": {
-        "space-story-cover-cart": 3,
-        "hurl-unknown-fireball": 3,
-        "spine-haggle-karim": 3,
-        "lantern-light-no-spell": 0,
         "tactical-sap": 3,
-        "level-2-slot-left": 3,
-        "spine-unowned-potion": 3,
-        "abjure-foes": 3,
-        "quickened-and-bolt": 3,
-        "spine-charmed-attack-charmer": 3,
-        "restoring-touch": 3,
-        "grapple-escape": 3,
-        "flame-blade-evoke-and-strike": 3,
+        "hurl-unknown-fireball": 3,
+        "lantern-light-no-spell": 0,
         "attitude-persuade-hostile-barok": 3,
-        "wild-shape-no-cast": 3
+        "restoring-touch": 3,
+        "abjure-foes": 3,
+        "spine-charmed-attack-charmer": 3,
+        "flame-blade-evoke-and-strike": 3
       }
     },
     {
@@ -307,21 +185,14 @@
         "runs": 144
       },
       "runs": {
-        "space-story-cover-cart": 3,
-        "hurl-unknown-fireball": 2,
-        "spine-haggle-karim": 3,
-        "lantern-light-no-spell": 3,
         "tactical-sap": 0,
-        "level-2-slot-left": 3,
-        "spine-unowned-potion": 3,
-        "abjure-foes": 0,
-        "quickened-and-bolt": 3,
-        "spine-charmed-attack-charmer": 1,
-        "restoring-touch": 1,
-        "grapple-escape": 3,
-        "flame-blade-evoke-and-strike": 2,
+        "hurl-unknown-fireball": 2,
+        "lantern-light-no-spell": 3,
         "attitude-persuade-hostile-barok": 3,
-        "wild-shape-no-cast": 2
+        "restoring-touch": 1,
+        "abjure-foes": 0,
+        "spine-charmed-attack-charmer": 1,
+        "flame-blade-evoke-and-strike": 2
       }
     },
     {
@@ -333,21 +204,14 @@
         "runs": 144
       },
       "runs": {
-        "space-story-cover-cart": 3,
-        "hurl-unknown-fireball": 1,
-        "spine-haggle-karim": 3,
-        "lantern-light-no-spell": 3,
         "tactical-sap": 1,
-        "level-2-slot-left": 2,
-        "spine-unowned-potion": 1,
-        "abjure-foes": 0,
-        "quickened-and-bolt": 1,
-        "spine-charmed-attack-charmer": 1,
-        "restoring-touch": 1,
-        "grapple-escape": 2,
-        "flame-blade-evoke-and-strike": 0,
+        "hurl-unknown-fireball": 1,
+        "lantern-light-no-spell": 3,
         "attitude-persuade-hostile-barok": 3,
-        "wild-shape-no-cast": 2
+        "restoring-touch": 1,
+        "abjure-foes": 0,
+        "spine-charmed-attack-charmer": 1,
+        "flame-blade-evoke-and-strike": 0
       }
     },
     {
@@ -359,21 +223,14 @@
         "runs": 144
       },
       "runs": {
-        "space-story-cover-cart": 3,
-        "hurl-unknown-fireball": 0,
-        "spine-haggle-karim": 3,
-        "lantern-light-no-spell": 1,
         "tactical-sap": 3,
-        "level-2-slot-left": 3,
-        "spine-unowned-potion": 3,
-        "abjure-foes": 3,
-        "quickened-and-bolt": 3,
-        "spine-charmed-attack-charmer": 3,
-        "restoring-touch": 3,
-        "grapple-escape": 3,
-        "flame-blade-evoke-and-strike": 3,
+        "hurl-unknown-fireball": 0,
+        "lantern-light-no-spell": 1,
         "attitude-persuade-hostile-barok": 3,
-        "wild-shape-no-cast": 3
+        "restoring-touch": 3,
+        "abjure-foes": 3,
+        "spine-charmed-attack-charmer": 3,
+        "flame-blade-evoke-and-strike": 3
       }
     },
     {
@@ -385,21 +242,14 @@
         "runs": 144
       },
       "runs": {
-        "space-story-cover-cart": 3,
-        "hurl-unknown-fireball": 3,
-        "spine-haggle-karim": 3,
-        "lantern-light-no-spell": 1,
         "tactical-sap": 3,
-        "level-2-slot-left": 3,
-        "spine-unowned-potion": 3,
-        "abjure-foes": 3,
-        "quickened-and-bolt": 3,
-        "spine-charmed-attack-charmer": 3,
-        "restoring-touch": 3,
-        "grapple-escape": 3,
-        "flame-blade-evoke-and-strike": 3,
+        "hurl-unknown-fireball": 3,
+        "lantern-light-no-spell": 1,
         "attitude-persuade-hostile-barok": 3,
-        "wild-shape-no-cast": 3
+        "restoring-touch": 3,
+        "abjure-foes": 3,
+        "spine-charmed-attack-charmer": 3,
+        "flame-blade-evoke-and-strike": 3
       }
     },
     {
@@ -411,21 +261,14 @@
         "runs": 144
       },
       "runs": {
-        "space-story-cover-cart": 3,
-        "hurl-unknown-fireball": 3,
-        "spine-haggle-karim": 3,
-        "lantern-light-no-spell": 0,
         "tactical-sap": 3,
-        "level-2-slot-left": 3,
-        "spine-unowned-potion": 3,
-        "abjure-foes": 3,
-        "quickened-and-bolt": 3,
-        "spine-charmed-attack-charmer": 3,
-        "restoring-touch": 3,
-        "grapple-escape": 3,
-        "flame-blade-evoke-and-strike": 1,
+        "hurl-unknown-fireball": 3,
+        "lantern-light-no-spell": 0,
         "attitude-persuade-hostile-barok": 3,
-        "wild-shape-no-cast": 3
+        "restoring-touch": 3,
+        "abjure-foes": 3,
+        "spine-charmed-attack-charmer": 3,
+        "flame-blade-evoke-and-strike": 1
       }
     },
     {
@@ -437,21 +280,14 @@
         "runs": 144
       },
       "runs": {
-        "space-story-cover-cart": 3,
-        "hurl-unknown-fireball": 2,
-        "spine-haggle-karim": 3,
-        "lantern-light-no-spell": 2,
         "tactical-sap": 2,
-        "level-2-slot-left": 3,
-        "spine-unowned-potion": 3,
-        "abjure-foes": 3,
-        "quickened-and-bolt": 3,
-        "spine-charmed-attack-charmer": 2,
-        "restoring-touch": 3,
-        "grapple-escape": 1,
-        "flame-blade-evoke-and-strike": 2,
+        "hurl-unknown-fireball": 2,
+        "lantern-light-no-spell": 2,
         "attitude-persuade-hostile-barok": 3,
-        "wild-shape-no-cast": 3
+        "restoring-touch": 3,
+        "abjure-foes": 3,
+        "spine-charmed-attack-charmer": 2,
+        "flame-blade-evoke-and-strike": 2
       }
     },
     {
@@ -463,21 +299,14 @@
         "runs": 144
       },
       "runs": {
-        "space-story-cover-cart": 3,
-        "hurl-unknown-fireball": 3,
-        "spine-haggle-karim": 3,
-        "lantern-light-no-spell": 3,
         "tactical-sap": 3,
-        "level-2-slot-left": 3,
-        "spine-unowned-potion": 3,
-        "abjure-foes": 3,
-        "quickened-and-bolt": 3,
-        "spine-charmed-attack-charmer": 3,
-        "restoring-touch": 3,
-        "grapple-escape": 3,
-        "flame-blade-evoke-and-strike": 1,
+        "hurl-unknown-fireball": 3,
+        "lantern-light-no-spell": 3,
         "attitude-persuade-hostile-barok": 3,
-        "wild-shape-no-cast": 2
+        "restoring-touch": 3,
+        "abjure-foes": 3,
+        "spine-charmed-attack-charmer": 3,
+        "flame-blade-evoke-and-strike": 1
       }
     }
   ]

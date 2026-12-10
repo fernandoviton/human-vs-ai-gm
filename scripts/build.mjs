@@ -2,7 +2,11 @@
 // Builds index.html, one self-contained page, from src/ and data/upstream.json. No dependencies: node scripts/build.mjs
 import { readFileSync, writeFileSync } from "node:fs"
 import { questions } from "../src/questions.mjs"
+import { FAULTS, scenes } from "../src/scenes.mjs"
 
+export const STORY = "Telling the Story"
+// Half the rulings, a story question, then the same again.
+const inOrder = (rulings, stories) => stories.flatMap((story, i) => [...rulings.slice((i * rulings.length) / stories.length, ((i + 1) * rulings.length) / stories.length), story])
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8")
 
 /** Pass counts from data/evals.json, without the answers themselves. */
@@ -23,7 +27,8 @@ export function pageData(withEvals = true) {
     release: upstream.release,
     models: upstream.models,
     ...(withEvals ? { evals: evalSummary() } : {}),
-    questions: questions.map(({ swap: _swap, right: _right, wrong: _wrong, usedAfterBonus, menu, ...q }) => {
+    faults: FAULTS,
+    questions: inOrder(questions.map(({ swap: _swap, right: _right, wrong: _wrong, usedAfterBonus, menu, ...q }) => {
       const { id: _id, ...source } = upstream.probes.find((p) => p.id === q.id)
       return {
         ...q,
@@ -36,7 +41,7 @@ export function pageData(withEvals = true) {
           bonus: menu.bonus.map(bonusOf),
         },
       }
-    }),
+    }), scenes.map(({ basis: _basis, ...q }) => ({ ...q, category: STORY }))),
   }
 }
 

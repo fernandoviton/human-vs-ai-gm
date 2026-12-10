@@ -103,3 +103,11 @@ export function grade(probe, answer, q) {
   }
   return { pass: faults.length === 0, faults }
 }
+
+/** A story question: right when the lines cut are exactly the ones with a fault. Original to this project. */
+export function gradeScene(answer, q) {
+  const wrong = q.lines.flatMap((line, i) => (answer.cut.includes(i) === !!line.fault ? [] : [`${line.fault ? "kept" : "cut"} line ${i + 1}`]))
+  return { pass: wrong.length === 0, faults: wrong }
+}
+/** Either kind of question. */
+export const mark = (answer, q) => (q.lines ? gradeScene(answer, q) : grade(q.key, answer, q))

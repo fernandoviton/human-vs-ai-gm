@@ -14,9 +14,11 @@ export const STAKES = [["none", "Nothing but the story"], ["failure:damage", "Fa
 export const isCheck = (a) => a.type === "skill" || a.type === "save"
 export const takesTargets = (a) => ["attack", "spell", "feature"].includes(a.type)
 export const listed = (entries) => entries.map((e) => [e.id, e.label])
-export const blankAnswer = () => ({ type: undefined, id: undefined, targets: [], cover: "none", extra: "none", bonus: "none", dc: undefined, mode: "normal", stakes: undefined })
+export const CUT = { ask: "Another GM wrote what happens next. Cut every line that breaks one of these:", rest: "Keep the rest, made-up details included. A line you cut never happened, so the lines after it have to make sense without it.", legend: "Which lines have to go?" }
+export const blankAnswer = () => ({ type: undefined, id: undefined, targets: [], cut: [], cover: "none", extra: "none", bonus: "none", dc: undefined, mode: "normal", stakes: undefined })
 // What is still to be tapped, in words, or nothing when the ruling is whole.
 export function missing(a, q) {
+  if (q.lines) return a.cut.length ? undefined : "Tap at least one line."
   if (!a.type) return "Pick a ruling to start."
   if (!["allow", "deny"].includes(a.type) && !a.id) return optionsFor(a, q).length ? `Now pick the ${{ skill: "skill", save: "save", attack: "weapon", spell: "spell", feature: "feature", action: "action" }[a.type]}.` : "Pick another kind of ruling."
   if (takesTargets(a) && !a.targets.length) return "Pick who it's aimed at."
@@ -26,4 +28,4 @@ export function missing(a, q) {
 export const optionsFor = (a, q) => ({ skill: SKILLS, save: SAVES, action: ACTIONS, attack: listed(q.menu.weapons), spell: listed(q.menu.spells), feature: listed(q.menu.features) })[a.type] ?? []
 export const targetsFor = (a, q) => (a.type === "attack" ? q.present : [...(q.present.some(([id]) => id === "self") ? [] : [["self", "The hero"]]), ...q.present, ["nobody", "No one in particular"]])
 // What gets graded: "no one in particular" names nobody.
-export const toGrade = (a) => ({ ...a, targets: a.targets.filter((t) => t !== "nobody") })
+export const toGrade = (a, q) => (q.lines ? { cut: [...a.cut].sort((x, y) => x - y) } : { ...a, targets: a.targets.filter((t) => t !== "nobody") })

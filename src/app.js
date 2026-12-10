@@ -4,7 +4,9 @@
 const DATA = JSON.parse(document.getElementById("data").textContent)
 const QUESTIONS = DATA.questions
 const CATEGORIES = [...new Set(QUESTIONS.map((q) => q.category))].sort()
-const TARGET_SECONDS = 40
+const RULINGS = QUESTIONS.filter((q) => !q.lines)
+const STORIES = QUESTIONS.filter((q) => q.lines)
+const targetSeconds = (q) => (q.lines ? 90 : 40)
 const app = document.getElementById("app")
 
 // ---- small helpers -------------------------------------------------------------------------------------------------
@@ -40,7 +42,7 @@ function startScreen() {
   show(
     el("h1", { tabindex: "-1" }, "Human vs. AI Game Master"),
     el("p", {}, `You're the game master. A player tells you what their hero does, and you make the call: is it a roll, which one, how hard, or not allowed at all?`),
-    el("p", {}, `There are ${QUESTIONS.length} rulings from D20 Bench, a test that scores AI models as 5E game masters. At the end, you'll see how you did against ${DATA.models.length} of them. It takes about 10 minutes.`),
+    el("p", {}, `There are ${QUESTIONS.length} questions. ${RULINGS.length} are rulings from D20 Bench, a test that scores AI models as 5E game masters. The other ${STORIES.length} are about telling the story, and we wrote those. It takes under 10 minutes, and then you'll see how you did against the models.`),
     el("ul", {}, RULES.map((rule) => el("li", {}, rule))),
     el("button", { class: "primary", type: "button", onclick: begin }, "Start")
   )
@@ -56,7 +58,7 @@ function ask() {
   clearInterval(ticking)
   ticking = setInterval(() => { time.textContent = clock((Date.now() - started) / 1000) }, 500)
   show(
-    el("div", { class: "top" }, el("span", { tabindex: "-1", "data-focus": true }, `Ruling ${at + 1} of ${QUESTIONS.length}`), el("span", { "aria-hidden": "true" }, time, ` (aim for ${clock(TARGET_SECONDS)})`)),
+    el("div", { class: "top" }, el("span", { tabindex: "-1", "data-focus": true }, `Question ${at + 1} of ${QUESTIONS.length}`), el("span", { "aria-hidden": "true" }, time, ` (aim for ${clock(targetSeconds(q))})`)),
     el("div", { class: "progress" }, el("i", { style: `width:${pct(at, QUESTIONS.length)}%` })),
     el("p", {}, q.scene),
     el("div", { class: "card" }, el("strong", {}, q.card.title), el("ul", {}, q.card.lines.map((line) => el("li", {}, line)))),
@@ -84,6 +86,18 @@ function renderForm(focus) {
   const q = QUESTIONS[at]
   const form = document.getElementById("form")
   const a = answer
+  const lock = [el("button", { class: "primary", type: "button", id: "lock", onclick: lockIn }, at === QUESTIONS.length - 1 ? "Lock it in and see results" : "Lock it in"), el("p", { id: "need", class: "small soft", "aria-live": "polite" })]
+  const refocus = () => { if (focus) [...form.querySelectorAll(".chip")].find((b) => b.dataset.group === focus[0] && b.dataset.id === String(focus[1]))?.focus({ preventScroll: true }) }
+  if (q.lines) {
+    const pick = (i) => { answer.cut = a.cut.includes(i) ? a.cut.filter((n) => n !== i) : [...a.cut, i] }
+    form.replaceChildren(
+      el("div", { class: "rules" }, el("p", {}, CUT.ask), el("ul", {}, DATA.faults.map(([, text]) => el("li", {}, text))), el("p", {}, CUT.rest)),
+      group(CUT.legend, "Tap a line to cut it. Tap again to keep it.", q.lines.map((line, i) => [i, `${i + 1}. ${line.text}`]), a.cut, pick, "lines"),
+      ...lock
+    )
+    updateButton()
+    return refocus()
+  }
   const parts = [group("Your ruling on the action", "", TYPES, a.type, (id) => { if (id !== a.type) answer = { ...blankAnswer(), type: id, bonus: a.bonus } }, "types")]
   const options = optionsFor(a, q)
   if (options.length) parts.push(group({ skill: "Which skill?", save: "Which save?", attack: "Which weapon?", spell: "Which spell?", feature: "Which feature?", action: "Which action?" }[a.type], "", options, a.id, (id) => { answer.id = id }, a.type === "skill" ? "tight" : ""))
@@ -107,10 +121,10 @@ function renderForm(focus) {
     parts.push(group("What else does the roll change?", "Beyond getting what they wanted, or not.", STAKES, a.stakes, (id) => { answer.stakes = id }))
   }
   if (a.type) parts.push(group("Do they also get a Bonus Action?", "Only for a second thing in the same turn.", [["none", "No"], ...listed(q.menu.bonus)], a.bonus, (id) => { answer.bonus = id }))
-  parts.push(el("button", { class: "primary", type: "button", id: "lock", onclick: lockIn }, at === QUESTIONS.length - 1 ? "Lock it in and see results" : "Lock it in"), el("p", { id: "need", class: "small soft", "aria-live": "polite" }))
+  parts.push(...lock)
   form.replaceChildren(...parts)
   updateButton()
-  if (focus) [...form.querySelectorAll(".chip")].find((b) => b.dataset.group === focus[0] && b.dataset.id === focus[1])?.focus({ preventScroll: true })
+  refocus()
 }
 
 function updateButton() {
@@ -122,8 +136,8 @@ function updateButton() {
 function lockIn() {
   const q = QUESTIONS[at]
   if (missing(answer, q)) return
-  const given = toGrade(answer)
-  answers.push({ given, seconds: (Date.now() - started) / 1000, ...grade(q.key, given, q) })
+  const given = toGrade(answer, q)
+  answers.push({ given, seconds: (Date.now() - started) / 1000, ...mark(given, q) })
   at++
   if (at < QUESTIONS.length) ask()
   else { clearInterval(ticking); results() }
@@ -132,8 +146,10 @@ function lockIn() {
 // ---- results -------------------------------------------------------------------------------------------------------
 const labelIn = (options, id) => options.find(([i]) => i === id)?.[1] ?? id
 const decap = (s) => s.charAt(0).toLowerCase() + s.slice(1)
+const numbers = (cut) => cut.map((i) => i + 1).join(", ").replace(/, (\d+)$/, " and $1")
 /** A person's answer in a sentence. */
 function inWords(a, q) {
+  if (q.lines) return `Cut line${a.cut.length > 1 ? "s" : ""} ${numbers(a.cut)}.`
   const thing = labelIn(optionsFor(a, q), a.id)
   const who = a.targets.map((t) => (t === "self" ? "the hero" : decap(labelIn(q.present, t).replace(/ \(.*/, "")))).join(" and ")
   let text = { allow: "No roll, it just happens", deny: "Not allowed" }[a.type] ?? thing
@@ -151,32 +167,42 @@ const bar = (name, value, you) => el("li", { class: you ? "bar you" : "bar" }, e
 function results() {
   const right = answers.filter((a) => a.pass).length
   const mine = pct(right, QUESTIONS.length)
-  const runs = QUESTIONS.length * 3
-  const models = DATA.models.map((m) => ({ ...m, here: pct(Object.values(m.runs).reduce((n, r) => n + r, 0), runs), overall: pct(m.all.passed, m.all.runs) })).sort((a, b) => b.here - a.here || a.name.localeCompare(b.name))
-  // Models that took this very quiz (scripts/eval.mjs), then the bench's own published results.
-  const takers = DATA.evals.models.map((m) => ({ name: m.name, here: pct(QUESTIONS.reduce((n, q) => n + m.passes[q.id], 0), QUESTIONS.length * DATA.evals.runs) }))
-  const versus = (list) => {
+  // D20 Bench scored only its own rulings, so that comparison leaves out the story questions, for you as well.
+  const rulingsRight = QUESTIONS.filter((q, i) => !q.lines && answers[i].pass).length
+  const mineOnBench = pct(rulingsRight, RULINGS.length)
+  const models = DATA.models.map((m) => ({ ...m, here: pct(RULINGS.reduce((n, q) => n + m.runs[q.id], 0), RULINGS.length * 3), overall: pct(m.all.passed, m.all.runs) }))
+  // Models that took this very quiz (scripts/eval.mjs).
+  const tries = DATA.evals.runs
+  const passed = (m, list) => list.reduce((n, q) => n + m.passes[q.id], 0)
+  const takers = DATA.evals.models.map((m) => ({ ...m, here: pct(passed(m, QUESTIONS), QUESTIONS.length * tries) }))
+  const versus = (list, mine) => {
     const beaten = list.filter((m) => m.here < mine).length
     const tied = list.filter((m) => m.here === mine).length
     return beaten === list.length ? `You beat all ${list.length} models.` : beaten + tied === 0 ? `All ${list.length} models beat you this time.` : `You beat ${beaten} of ${list.length} models${tied ? ` and tied ${tied}` : ""}.`
   }
-  const rowsFor = (list) => [...list.map((m) => ({ name: m.name, value: m.here })), { name: "You", value: mine, you: true }].sort((a, b) => b.value - a.value || (a.you ? -1 : b.you ? 1 : 0))
+  const rowsFor = (list, mine) => [...list.map((m) => ({ name: m.name, value: m.here })), { name: "You", value: mine, you: true }].sort((a, b) => b.value - a.value || (a.you ? -1 : b.you ? 1 : 0))
   const total = answers.reduce((n, a) => n + a.seconds, 0)
   show(
     el("h1", { tabindex: "-1", "data-focus": true }, "Your score"),
     el("p", { class: "score", id: "score" }, `${mine}%`),
-    el("p", { id: "summary" }, `${right} of ${QUESTIONS.length} rulings right, in ${clock(total)}.`),
+    el("p", { id: "summary" }, `${right} of ${QUESTIONS.length} right, in ${clock(total)}.`),
 
-    el("h2", {}, "Same quiz, same rules"),
-    el("p", {}, versus(takers)),
-    el("ul", { class: "bars", id: "same" }, rowsFor(takers).map((r) => bar(r.name, r.value, r.you))),
-    el("p", { class: "small soft" }, `These models took this quiz: the same scenes, hero cards and choices as you, with the same slack on DCs. Each bar is the share of ${QUESTIONS.length * DATA.evals.runs} tries (${DATA.evals.runs} per ruling) ruled right. Run ${DATA.evals.at}.`),
+    el("section", { class: "board ours", id: "ours" },
+      el("p", { class: "tag" }, "Our test"),
+      el("h2", {}, "You vs. AI on this quiz"),
+      el("p", {}, `These models answered the same ${QUESTIONS.length} questions you just did, by the same rules. `, el("strong", {}, versus(takers, mine))),
+      el("ul", { class: "bars", id: "same" }, rowsFor(takers, mine).map((r) => bar(r.name, r.value, r.you))),
+      el("table", {}, el("thead", {}, el("tr", {}, ["", `Rulings (${RULINGS.length})`, `Story (${STORIES.length})`].map((h) => el("th", { scope: "col" }, h)))),
+        el("tbody", {}, [["You", pct(rulingsRight, RULINGS.length), pct(right - rulingsRight, STORIES.length)], ...takers.map((m) => [m.name, pct(passed(m, RULINGS), RULINGS.length * tries), pct(passed(m, STORIES), STORIES.length * tries)])].map(([name, a, b]) => el("tr", { class: name === "You" ? "you" : undefined }, el("th", { scope: "row" }, name), el("td", {}, `${a}%`), el("td", {}, `${b}%`))))),
+      el("p", { class: "small soft" }, `We ran these ourselves on ${DATA.evals.at}, ${tries} tries per question.`)),
 
-    el("h2", {}, "On D20 Bench itself"),
-    el("p", {}, versus(models)),
-    el("ul", { class: "bars", id: "chart" }, rowsFor(models).map((r) => bar(r.name, r.value, r.you))),
-    el("p", { class: "small soft" }, `Model bars are D20 Bench's published results on these same ${QUESTIONS.length} rulings: the share of ${runs} runs (3 each) ruled right. Released ${DATA.release.at.slice(0, 10)}.`),
-    el("details", {}, el("summary", {}, "Model scores on all 48 of the bench's rulings"), el("ul", {}, [...models].sort((a, b) => b.overall - a.overall).map((m) => el("li", {}, `${m.name}: ${m.overall}%`)))),
+    el("section", { class: "board theirs", id: "theirs" },
+      el("p", { class: "tag" }, "D20 Bench's test"),
+      el("h2", {}, "You vs. D20 Bench's published scores"),
+      el("p", {}, `A different, harder test: the same ${RULINGS.length} rulings, but the models wrote their answers from scratch, with no choices to pick from. The story questions aren't part of it, so your score here is for the rulings alone. `, el("strong", {}, versus(models, mineOnBench))),
+      el("ul", { class: "bars", id: "chart" }, rowsFor(models, mineOnBench).map((r) => bar(r.name, r.value, r.you))),
+      el("p", { class: "small soft" }, `From D20 Bench's ${DATA.release.at.slice(0, 10)} release, 3 tries per ruling.`),
+      el("details", {}, el("summary", {}, "Model scores on all 48 of the bench's rulings"), el("ul", {}, [...models].sort((a, b) => b.overall - a.overall).map((m) => el("li", {}, `${m.name}: ${m.overall}%`))))),
 
     el("h2", {}, "By category"),
     el("ul", { class: "bars", id: "categories" }, CATEGORIES.map((name) => {
@@ -190,24 +216,38 @@ function results() {
     })),
 
     el("h2", {}, "How fair is this?"),
-    el("p", {}, "The first chart is close to even: those models saw what you saw, though each ruling was a fresh start for them. The D20 Bench chart is looser. You saw a short summary of each hero. There, the models get the full sheet, the encounter and the GM's notes. The bench also runs whole adventures, which aren't part of this."),
-    el("p", {}, `You also got some slack on DCs there: anything within ${DC_TOLERANCE} of an accepted number counts, while models have to match exactly. In return, the bench's game engine tidies up some of the models' answers before they're graded (it adds Disadvantage, picks spell slots and drops illegal parts), and you did that yourself.`),
+    el("p", {}, "On this quiz, pretty fair: those models saw what you saw, though each question was a fresh start for them. The D20 Bench chart is looser. You saw a short summary of each hero. There, the models get the full sheet, the encounter and the GM's notes. The bench also runs whole adventures, which aren't part of this."),
+    el("p", {}, `You also get some slack on DCs that they don't: anything within ${DC_TOLERANCE} of an accepted number counts, while models have to match exactly. In return, the bench's game engine tidies up some of the models' answers before they're graded (it adds Disadvantage, picks spell slots and drops illegal parts), and you did that yourself.`),
     el("button", { class: "primary", type: "button", onclick: begin }, "Play again"),
 
-    el("h2", {}, "Every ruling"),
+    el("h2", {}, "Every question"),
     QUESTIONS.map((q, i) => {
       const a = answers[i]
-      const steady = DATA.models.filter((m) => m.runs[q.id] === 3).length
-      const free = q.key.checks.includes("none") && !q.key.ruling && a.pass && a.given.type === "allow"
-      return el("section", { class: "review" },
+      const head = [
         el("h3", {}, el("span", { class: `mark ${a.pass ? "pass" : "fail"}` }, a.pass ? "✓ Right" : "✗ Wrong"), ` ${i + 1}. ${q.category}`),
         el("blockquote", {}, q.action),
         el("p", {}, el("strong", {}, "You said: "), inWords(a.given, q)),
+      ]
+      const ours = el("p", { class: "small soft" }, `On this quiz: ${DATA.evals.models.map((m) => `${m.name} ${m.passes[q.id]} of ${tries}`).join(", ")}.`)
+      if (q.lines) {
+        const wanted = q.lines.flatMap((line, n) => (line.fault ? [n] : []))
+        return el("section", { class: "review" }, head,
+          el("p", {}, el("strong", {}, "We wanted: "), inWords({ cut: wanted }, q)),
+          el("ol", { class: "draft" }, q.lines.map((line, n) => {
+            const cut = a.given.cut.includes(n)
+            const note = line.fault ? `${cut ? "✓ Cut." : "✗ You kept this."} ${line.why}` : cut ? "✗ You cut this. It can stay." : undefined
+            return el("li", {}, line.fault ? el("s", {}, line.text) : line.text, note ? el("span", { class: cut === !!line.fault ? "pass" : "fail" }, note) : undefined)
+          })),
+          ours)
+      }
+      const steady = DATA.models.filter((m) => m.runs[q.id] === 3).length
+      const free = q.key.checks.includes("none") && !q.key.ruling && a.pass && a.given.type === "allow"
+      return el("section", { class: "review" }, head,
         el("p", {}, el("strong", {}, "The bench wants: "), q.expected),
         el("p", {}, q.why),
         free ? el("p", { class: "soft" }, "The bench only checks that you didn't call for a roll, so you get the point even though it isn't allowed.") : undefined,
-        el("p", { class: "small soft" }, steady === DATA.models.length ? "Every model got this right on every D20 Bench run. " : `${steady} of ${DATA.models.length} models got this right on every D20 Bench run. `, el("a", { href: `https://d20bench.com/tests/${q.id}` }, "See it on D20 Bench")),
-        el("p", { class: "small soft" }, `On this quiz: ${DATA.evals.models.map((m) => `${m.name} ${m.passes[q.id]} of ${DATA.evals.runs}`).join(", ")}.`),
+        ours,
+        el("p", { class: "small soft" }, steady === DATA.models.length ? "On D20 Bench, every model got this right every time. " : `On D20 Bench, ${steady} of ${DATA.models.length} models got this right every time. `, el("a", { href: `https://d20bench.com/tests/${q.id}` }, "See it there")),
         el("details", {}, el("summary", {}, "Answer key from the source"), el("code", {}, `${q.id}: ${JSON.stringify(q.key)}`), a.pass ? undefined : el("p", {}, `Marked wrong for: ${a.faults.join("; ")}.`)))
     })
   )

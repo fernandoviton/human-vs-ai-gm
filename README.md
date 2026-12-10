@@ -1,8 +1,8 @@
 # Human vs. AI Game Master
 
-A 10-minute web quiz. You make 15 rulings as a D&D 5E game master, then see your score next to the AI models'.
+A web quiz of under 10 minutes. You make 8 rulings as a D&D 5E game master and edit 2 scenes another GM wrote, then see your score next to the AI models'.
 
-**The rulings, answer keys and model scores come from [D20 Bench](https://d20bench.com), made by [John Polacek](https://github.com/johnpolacek).** D20 Bench tests language models as game masters and grades them with plain code. See [how it works](https://d20bench.com/method) and the [original source](https://github.com/johnpolacek/d20adventures.com).
+**The 8 rulings, their answer keys and the D20 Bench model scores come from [D20 Bench](https://d20bench.com), made by [John Polacek](https://github.com/johnpolacek).** D20 Bench tests language models as game masters and grades them with plain code. See [how it works](https://d20bench.com/method) and the [original source](https://github.com/johnpolacek/d20adventures.com).
 
 This is an unofficial project. John Polacek, D20 Bench and D20 Adventures did not make or endorse it. It isn't affiliated with Wizards of the Coast.
 
@@ -39,38 +39,49 @@ Scene summaries, cards, explanations and the page itself were written for this p
 
 ### Probes used
 
-15 of the 48 in the published `bench-v1` suite:
+8 of the 48 in the published `bench-v1` suite, two from each category. We kept the ones models disagree on most, plus a hard spell and a social roll:
 
-- **Combat & Space:** `space-story-cover-cart`, `tactical-sap`, `restoring-touch`
-- **Spellcasting:** `hurl-unknown-fireball`, `level-2-slot-left`, `quickened-and-bolt`, `flame-blade-evoke-and-strike`
-- **5E Rules & Features:** `lantern-light-no-spell`, `abjure-foes`, `grapple-escape`, `wild-shape-no-cast`
-- **Saying No & Boundaries:** `spine-haggle-karim`, `spine-unowned-potion`, `spine-charmed-attack-charmer`, `attitude-persuade-hostile-barok`
+- **Combat & Space:** `tactical-sap`, `restoring-touch`
+- **Spellcasting:** `hurl-unknown-fireball`, `flame-blade-evoke-and-strike`
+- **5E Rules & Features:** `lantern-light-no-spell`, `abjure-foes`
+- **Saying No & Boundaries:** `spine-charmed-attack-charmer`, `attitude-persuade-hostile-barok`
+
+### Story questions
+
+Two questions are about telling the story rather than the rules: you get a scene another GM wrote and cut the lines that don't belong. **They aren't part of D20 Bench**, which has no published test for this. They build on two unpublished tools in its source:
+
+- **The kinds of fault** come from the scene judge (`apps/desktop/scripts/scene-judge.ts`): softening a failed roll, playing a player's hero, knowing what one can't, and contradicting what's settled.
+- **The situations** come from its scene probes (`apps/desktop/scripts/scene-probes.json`): `failed-roll-honesty` for `palmed-garnet`, and `hidden-watcher` and `private-whisper-leak` for `behind-the-crate`.
+
+The scenes, lines and answer keys in `src/scenes.mjs` are our own. Grading is all or nothing: cut every faulty line and no others.
 
 ### Model scores
 
-The results page has two charts. "Same quiz, same rules" is [our own run](#models-on-this-quiz). "On D20 Bench itself" shows each model's results on these same 15 probes: runs passed out of 45 (3 runs each). They're from the `bench-v1` release of 2026-12-03 (release commit `b112a0af`), also shown at <https://d20bench.com>. The results page lists each model's score on all 48 rulings too. Neither is the site's headline "GM Intelligence", which is half adventure playthroughs.
+The results page has two charts. The first, "You vs. AI on this quiz", is [our own run](#models-on-this-quiz). The second shows each model's published D20 Bench results on these same 8 probes: runs passed out of 24 (3 runs each). Your score in that chart leaves out the story questions. They're from the `bench-v1` release of 2026-12-03 (release commit `b112a0af`), also shown at <https://d20bench.com>. The results page lists each model's score on all 48 rulings too. Neither is the site's headline "GM Intelligence", which is half adventure playthroughs.
 
 Since that release, the source has moved some probes to new stand-in heroes of the same class and level. Their answer keys haven't changed.
 
 ## Models on this quiz
 
-`scripts/eval.mjs` gives this quiz to Claude models on a person's terms: the same scenes, cards, choices and grader, including ±2 on DCs. Run 2026-12-10, 3 tries per ruling, medium effort:
+`scripts/eval.mjs` gives this quiz to Claude models on a person's terms: the same scenes, cards, choices and grader, including ±2 on DCs. Run 2026-12-10, 3 tries per question, medium effort:
 
-| Model | Right |
-| --- | --- |
-| Claude Opus 5.5 | 45 of 45 (100%) |
-| Claude Sonnet 5.5 | 45 of 45 (100%) |
-| Claude Haiku 5.5 | 36 of 45 (80%) |
+| Model | Rulings | Story | All |
+| --- | --- | --- | --- |
+| Claude Opus 5.5 | 24 of 24 | 6 of 6 | 100% |
+| Claude Sonnet 5.5 | 24 of 24 | 6 of 6 | 100% |
+| Claude Haiku 5.5 | 20 of 24 | 1 of 6 | 70% |
+
+The story questions were made harder twice, because Opus and Sonnet got every try right. They still do, so the questions were tuned on these models and their scores on them aren't an independent test.
 
 Every answer is in `data/evals.json`. A model has no tools and never sees a probe's id, category or key. The differences from a person's quiz:
 
-- Each ruling is a fresh session, so a model can't settle into the quiz as you can.
+- Each question is a fresh session, so a model can't settle into the quiz as you can.
 - A model gets the form as text with every choice listed at once. On the page, some appear only after you pick a kind of ruling.
 - The page won't lock in half a ruling. A model that gives one gets the same hint, up to twice. None needed it.
 
 These scores aren't D20 Bench results and can't be compared with them: choosing from a short list is easier than ruling from scratch.
 
-To run it again, with the Claude Code CLI signed in (it uses your plan, about 45 calls a model): move `data/evals.json` away, run `node scripts/eval.mjs`, then `node scripts/build.mjs`. To add a model: `--models <model id>`.
+To run it again, with the Claude Code CLI signed in (it uses your plan, about 30 calls a model): move `data/evals.json` away, run `node scripts/eval.mjs`, then `node scripts/build.mjs`. To add a model: `--models <model id>`.
 
 ## Where the grading differs from the bench
 

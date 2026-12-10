@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Gives the quiz to Claude models, on the same terms as a person, and saves every answer to data/evals.json.
-//   node scripts/eval.mjs [--runs 3] [--effort medium] [--models claude-opus-5-5,claude-haiku-5-5] [--show <probe id>]
+//   node scripts/eval.mjs [--runs 3] [--effort medium] [--models claude-opus-5-5,claude-haiku-5-5] [--show <id>] [--only <id>,<id> --out <file>]
 //
 // Needs the Claude Code CLI, signed in. Every call uses your plan or credits: 45 calls per model at 3 runs.
 // A model gets what a person sees (scene, card, the player's words, every choice), never the probe's id, category or
@@ -11,8 +11,9 @@ import { spawn } from "node:child_process"
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { RULES, TYPES, SKILLS, SAVES, ACTIONS, LADDER_NAMES, MODES, COVERS, STAKES, blankAnswer, isCheck, listed, missing, optionsFor, takesTargets, targetsFor, toGrade } from "../src/choices.js"
-import { grade } from "../src/score.js"
+import { CUT, RULES, TYPES, SKILLS, SAVES, ACTIONS, LADDER_NAMES, MODES, COVERS, STAKES, blankAnswer, isCheck, listed, missing, optionsFor, takesTargets, targetsFor, toGrade } from "../src/choices.js"
+import { mark } from "../src/score.js"
+import { FAULTS } from "../src/scenes.mjs"
 import { pageQuestions } from "./build.mjs"
 
 export const NUDGES = 2
@@ -26,7 +27,27 @@ You answer by filling in a form. Reply with one JSON object and nothing else.`
 
 const words = (options) => options.map(([, text]) => JSON.stringify(text)).join(", ")
 
+function scenePrompt(q) {
+  return `${q.scene}
+
+${q.card.title}
+${q.card.lines.map((l) => `- ${l}`).join("\n")}
+
+The player says: ${q.action}
+
+${CUT.ask}
+${FAULTS.map(([, text]) => `- ${text}`).join("\n")}
+${CUT.rest}
+
+${q.lines.map((line, i) => `${i + 1}. ${line.text}`).join("\n")}
+
+THE FORM.
+
+"cut": ${CUT.legend} A list of line numbers.`
+}
+
 export function promptFor(q) {
+  if (q.lines) return scenePrompt(q)
   const { weapons, spells, features, extras, bonus } = q.menu
   const none = "(this hero has none to use as an action)"
   return `${q.scene}
@@ -60,6 +81,11 @@ ${extras.length ? `"extra": For a weapon attack. Does the attack use anything ex
 export function readAnswer(text, q) {
   let said
   try { said = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)) } catch { return { need: "That wasn't a JSON object." } }
+  if (q.lines) {
+    const cut = [said.cut ?? []].flat().map((n) => Number(n) - 1)
+    const need = cut.every((i) => q.lines[i]) ? missing({ cut }, q) : "Those aren't all line numbers."
+    return need ? { need } : { answer: toGrade({ cut: [...new Set(cut)] , targets: [] }, q) }
+  }
   const given = (v) => v !== undefined && v !== null && v !== ""
   const bad = []
   const find = (field, value, options) => {
@@ -84,7 +110,7 @@ export function readAnswer(text, q) {
   }
   if (given(said.bonus)) a.bonus = find("bonus", said.bonus, [["none", "No"], ...listed(q.menu.bonus)])
   const need = bad.length ? bad.join(" ") : missing(a, q)
-  return need ? { need } : { answer: toGrade(a) }
+  return need ? { need } : { answer: toGrade(a, q) }
 }
 
 const room = mkdtempSync(join(tmpdir(), "quiz-"))
@@ -112,7 +138,7 @@ async function takeRuling(model, effort, q) {
     let reply
     for (let tries = 1; reply === undefined; tries++) try { reply = await call(model, effort, prompt) } catch (e) { if (tries === 3) throw e }
     const { answer, need } = readAnswer(reply, q)
-    if (answer) { const { pass, faults } = grade(q.key, answer, q); return { answer, nudges, pass, faults } }
+    if (answer) { const { pass, faults } = mark(answer, q); return { answer, nudges, pass, faults } }
     if (nudges === NUDGES) return { nudges, pass: false, faults: [`never a whole ruling: ${need}`] }
     prompt = `${promptFor(q)}\n\nYou already answered:\n${reply}\n\nThat can't be locked in yet. ${need} Reply with the whole JSON object again.`
   }
@@ -121,11 +147,11 @@ async function takeRuling(model, effort, q) {
 async function main() {
   const args = process.argv.slice(2)
   const option = (name, fallback) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : fallback)
-  const questions = pageQuestions()
+  const questions = pageQuestions().filter((q) => !option("only") || option("only").split(",").includes(q.id))
   if (option("show")) return console.log(`${SYSTEM}\n\n=====\n\n${promptFor(questions.find((q) => q.id === option("show")))}`)
   const runs = Number(option("runs", 3))
   const effort = option("effort", "medium")
-  const file = new URL("../data/evals.json", import.meta.url)
+  const file = option("out") ?? new URL("../data/evals.json", import.meta.url)
   const models = option("models", Object.keys(NAMES).join(",")).split(",")
   const saved = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { models: [] }
   if (saved.models.length && (saved.runs !== runs || saved.effort !== effort)) throw new Error("data/evals.json has other settings. Move it away to start afresh.")
