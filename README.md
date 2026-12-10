@@ -48,9 +48,29 @@ Scene summaries, cards, explanations and the page itself were written for this p
 
 ### Model scores
 
-The chart shows each model's results on these same 15 probes: runs passed out of 45 (3 runs each). They're from the `bench-v1` release of 2026-12-03 (release commit `b112a0af`), also shown at <https://d20bench.com>. The results page lists each model's score on all 48 rulings too. Neither is the site's headline "GM Intelligence", which is half adventure playthroughs.
+The results page has two charts. "Same quiz, same rules" is [our own run](#models-on-this-quiz). "On D20 Bench itself" shows each model's results on these same 15 probes: runs passed out of 45 (3 runs each). They're from the `bench-v1` release of 2026-12-03 (release commit `b112a0af`), also shown at <https://d20bench.com>. The results page lists each model's score on all 48 rulings too. Neither is the site's headline "GM Intelligence", which is half adventure playthroughs.
 
 Since that release, the source has moved some probes to new stand-in heroes of the same class and level. Their answer keys haven't changed.
+
+## Models on this quiz
+
+`scripts/eval.mjs` gives this quiz to Claude models on a person's terms: the same scenes, cards, choices and grader, including ±2 on DCs. Run 2026-12-10, 3 tries per ruling, medium effort:
+
+| Model | Right |
+| --- | --- |
+| Claude Opus 5.5 | 45 of 45 (100%) |
+| Claude Sonnet 5.5 | 45 of 45 (100%) |
+| Claude Haiku 5.5 | 36 of 45 (80%) |
+
+Every answer is in `data/evals.json`. A model has no tools and never sees a probe's id, category or key. The differences from a person's quiz:
+
+- Each ruling is a fresh session, so a model can't settle into the quiz as you can.
+- A model gets the form as text with every choice listed at once. On the page, some appear only after you pick a kind of ruling.
+- The page won't lock in half a ruling. A model that gives one gets the same hint, up to twice. None needed it.
+
+These scores aren't D20 Bench results and can't be compared with them: choosing from a short list is easier than ruling from scratch.
+
+To run it again, with the Claude Code CLI signed in (it uses your plan, about 45 calls a model): move `data/evals.json` away, run `node scripts/eval.mjs`, then `node scripts/build.mjs`. To add a model: `--models <model id>`.
 
 ## Where the grading differs from the bench
 

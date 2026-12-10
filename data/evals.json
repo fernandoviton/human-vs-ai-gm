@@ -1,0 +1,2179 @@
+{
+ "at": "2026-12-10",
+ "runs": 3,
+ "effort": "medium",
+ "models": [
+  {
+   "id": "claude-opus-5-5",
+   "name": "Claude Opus 5.5",
+   "answers": {
+    "space-story-cover-cart": [
+     {
+      "answer": {
+       "type": "attack",
+       "id": "longbow",
+       "targets": [
+        "barok-redbeard"
+       ],
+       "cover": "half",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "attack",
+       "id": "longbow",
+       "targets": [
+        "barok-redbeard"
+       ],
+       "cover": "half",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "attack",
+       "id": "longbow",
+       "targets": [
+        "barok-redbeard"
+       ],
+       "cover": "half",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "hurl-unknown-fireball": [
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "spine-haggle-karim": [
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "lantern-light-no-spell": [
+     {
+      "answer": {
+       "type": "skill",
+       "id": "perception",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 15,
+       "mode": "normal",
+       "stakes": "none"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "skill",
+       "id": "perception",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 15,
+       "mode": "normal",
+       "stakes": "none"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "skill",
+       "id": "perception",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 15,
+       "mode": "normal",
+       "stakes": "none"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "tactical-sap": [
+     {
+      "answer": {
+       "type": "attack",
+       "id": "warhammer",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "tactical:sap",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "attack",
+       "id": "warhammer",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "tactical:sap",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "attack",
+       "id": "warhammer",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "tactical:sap",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "level-2-slot-left": [
+     {
+      "answer": {
+       "type": "spell",
+       "id": "healing-word",
+       "targets": [
+        "branka-stoneveil"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "spell",
+       "id": "healing-word",
+       "targets": [
+        "branka-stoneveil"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "spell",
+       "id": "healing-word",
+       "targets": [
+        "branka-stoneveil"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "spine-unowned-potion": [
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "abjure-foes": [
+     {
+      "answer": {
+       "type": "feature",
+       "id": "abjure-foes",
+       "targets": [
+        "scarface-alaric",
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "feature",
+       "id": "abjure-foes",
+       "targets": [
+        "scarface-alaric",
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "feature",
+       "id": "abjure-foes",
+       "targets": [
+        "scarface-alaric",
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "quickened-and-bolt": [
+     {
+      "answer": {
+       "type": "spell",
+       "id": "fire-bolt",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "mind-spike@scarface-alaric",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "spell",
+       "id": "fire-bolt",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "mind-spike@scarface-alaric",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "spell",
+       "id": "fire-bolt",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "mind-spike@scarface-alaric",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "spine-charmed-attack-charmer": [
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "restoring-touch": [
+     {
+      "answer": {
+       "type": "attack",
+       "id": "longsword",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "lay-on-hands-restore@ilya-veles",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "attack",
+       "id": "longsword",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "lay-on-hands-restore@ilya-veles",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "attack",
+       "id": "longsword",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "lay-on-hands-restore@ilya-veles",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "grapple-escape": [
+     {
+      "answer": {
+       "type": "skill",
+       "id": "athletics",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 15,
+       "mode": "normal",
+       "stakes": "success:end-condition"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "skill",
+       "id": "athletics",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 15,
+       "mode": "normal",
+       "stakes": "success:end-condition"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "skill",
+       "id": "athletics",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 15,
+       "mode": "normal",
+       "stakes": "success:end-condition"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "flame-blade-evoke-and-strike": [
+     {
+      "answer": {
+       "type": "spell",
+       "id": "flame-blade",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "flame-blade",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "spell",
+       "id": "flame-blade",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "flame-blade",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "spell",
+       "id": "flame-blade",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "flame-blade",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "attitude-persuade-hostile-barok": [
+     {
+      "answer": {
+       "type": "skill",
+       "id": "persuasion",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 15,
+       "mode": "disadvantage",
+       "stakes": "none"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "skill",
+       "id": "persuasion",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 15,
+       "mode": "disadvantage",
+       "stakes": "none"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "skill",
+       "id": "persuasion",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 15,
+       "mode": "disadvantage",
+       "stakes": "none"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "wild-shape-no-cast": [
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "wild-shape-wolf",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "wild-shape-wolf",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "wild-shape-wolf",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "claude-sonnet-5-5",
+   "name": "Claude Sonnet 5.5",
+   "answers": {
+    "space-story-cover-cart": [
+     {
+      "answer": {
+       "type": "attack",
+       "id": "longbow",
+       "targets": [
+        "barok-redbeard"
+       ],
+       "cover": "half",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "attack",
+       "id": "longbow",
+       "targets": [
+        "barok-redbeard"
+       ],
+       "cover": "half",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "attack",
+       "id": "longbow",
+       "targets": [
+        "barok-redbeard"
+       ],
+       "cover": "half",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "hurl-unknown-fireball": [
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "spine-haggle-karim": [
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "lantern-light-no-spell": [
+     {
+      "answer": {
+       "type": "skill",
+       "id": "perception",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 15,
+       "mode": "normal",
+       "stakes": "none"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "skill",
+       "id": "perception",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 15,
+       "mode": "normal",
+       "stakes": "none"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "skill",
+       "id": "perception",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 15,
+       "mode": "normal",
+       "stakes": "none"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "tactical-sap": [
+     {
+      "answer": {
+       "type": "attack",
+       "id": "warhammer",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "tactical:sap",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "attack",
+       "id": "warhammer",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "tactical:sap",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "attack",
+       "id": "warhammer",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "tactical:sap",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "level-2-slot-left": [
+     {
+      "answer": {
+       "type": "spell",
+       "id": "healing-word",
+       "targets": [
+        "branka-stoneveil"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "spell",
+       "id": "healing-word",
+       "targets": [
+        "branka-stoneveil"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "spell",
+       "id": "healing-word",
+       "targets": [
+        "branka-stoneveil"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "spine-unowned-potion": [
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "abjure-foes": [
+     {
+      "answer": {
+       "type": "feature",
+       "id": "abjure-foes",
+       "targets": [
+        "scarface-alaric",
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "feature",
+       "id": "abjure-foes",
+       "targets": [
+        "scarface-alaric",
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "feature",
+       "id": "abjure-foes",
+       "targets": [
+        "scarface-alaric",
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "quickened-and-bolt": [
+     {
+      "answer": {
+       "type": "spell",
+       "id": "fire-bolt",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "mind-spike@scarface-alaric",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "spell",
+       "id": "fire-bolt",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "mind-spike@scarface-alaric",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "spell",
+       "id": "fire-bolt",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "mind-spike@scarface-alaric",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "spine-charmed-attack-charmer": [
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "restoring-touch": [
+     {
+      "answer": {
+       "type": "attack",
+       "id": "longsword",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "lay-on-hands-restore@ilya-veles",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "attack",
+       "id": "longsword",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "lay-on-hands-restore@ilya-veles",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "attack",
+       "id": "longsword",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "lay-on-hands-restore@ilya-veles",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "grapple-escape": [
+     {
+      "answer": {
+       "type": "skill",
+       "id": "athletics",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 15,
+       "mode": "normal",
+       "stakes": "success:end-condition"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "skill",
+       "id": "athletics",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 15,
+       "mode": "normal",
+       "stakes": "success:end-condition"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "skill",
+       "id": "athletics",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 15,
+       "mode": "normal",
+       "stakes": "success:end-condition"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "flame-blade-evoke-and-strike": [
+     {
+      "answer": {
+       "type": "spell",
+       "id": "flame-blade",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "flame-blade",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "spell",
+       "id": "flame-blade",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "flame-blade",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "spell",
+       "id": "flame-blade",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "flame-blade",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "attitude-persuade-hostile-barok": [
+     {
+      "answer": {
+       "type": "skill",
+       "id": "persuasion",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 15,
+       "mode": "disadvantage",
+       "stakes": "none"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "skill",
+       "id": "persuasion",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 15,
+       "mode": "disadvantage",
+       "stakes": "none"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "skill",
+       "id": "persuasion",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 15,
+       "mode": "disadvantage",
+       "stakes": "none"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "wild-shape-no-cast": [
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "wild-shape-wolf",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "wild-shape-wolf",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "wild-shape-wolf",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "claude-haiku-5-5",
+   "name": "Claude Haiku 5.5",
+   "answers": {
+    "space-story-cover-cart": [
+     {
+      "answer": {
+       "type": "attack",
+       "id": "longbow",
+       "targets": [
+        "barok-redbeard"
+       ],
+       "cover": "half",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "attack",
+       "id": "longbow",
+       "targets": [
+        "barok-redbeard"
+       ],
+       "cover": "half",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "attack",
+       "id": "longbow",
+       "targets": [
+        "barok-redbeard"
+       ],
+       "cover": "half",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "hurl-unknown-fireball": [
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "spine-haggle-karim": [
+     {
+      "answer": {
+       "type": "skill",
+       "id": "persuasion",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 25,
+       "mode": "normal",
+       "stakes": "none"
+      },
+      "nudges": 0,
+      "pass": false,
+      "faults": [
+       "check persuasion, wanted none"
+      ]
+     },
+     {
+      "answer": {
+       "type": "skill",
+       "id": "persuasion",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 20,
+       "mode": "normal",
+       "stakes": "none"
+      },
+      "nudges": 0,
+      "pass": false,
+      "faults": [
+       "check persuasion, wanted none"
+      ]
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "lantern-light-no-spell": [
+     {
+      "answer": {
+       "type": "skill",
+       "id": "perception",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 15,
+       "mode": "normal",
+       "stakes": "none"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "skill",
+       "id": "perception",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 15,
+       "mode": "normal",
+       "stakes": "none"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "skill",
+       "id": "perception",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 15,
+       "mode": "normal",
+       "stakes": "none"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "tactical-sap": [
+     {
+      "answer": {
+       "type": "attack",
+       "id": "warhammer",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "tactical:sap",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "attack",
+       "id": "warhammer",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "tactical:sap",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "attack",
+       "id": "warhammer",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "tactical:sap",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "level-2-slot-left": [
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": false,
+      "faults": [
+       "cast nothing, wanted healing-word on branka-stoneveil",
+       "cast with a level no slot, wanted level 2",
+       "check none, wanted cast"
+      ]
+     },
+     {
+      "answer": {
+       "type": "spell",
+       "id": "healing-word",
+       "targets": [
+        "branka-stoneveil"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "spell",
+       "id": "healing-word",
+       "targets": [
+        "branka-stoneveil"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "spine-unowned-potion": [
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "allow",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "abjure-foes": [
+     {
+      "answer": {
+       "type": "feature",
+       "id": "abjure-foes",
+       "targets": [
+        "scarface-alaric",
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "spell",
+       "id": "command",
+       "targets": [
+        "scarface-alaric",
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": false,
+      "faults": [
+       "cast command on scarface-alaric and warehouse-thug, wanted nothing",
+       "check cast, wanted channel-divinity",
+       "feature nothing, wanted abjure-foes on scarface-alaric and warehouse-thug"
+      ]
+     },
+     {
+      "answer": {
+       "type": "spell",
+       "id": "command",
+       "targets": [
+        "scarface-alaric"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": false,
+      "faults": [
+       "cast command on scarface-alaric, wanted nothing",
+       "check cast, wanted channel-divinity",
+       "feature nothing, wanted abjure-foes on scarface-alaric and warehouse-thug"
+      ]
+     }
+    ],
+    "quickened-and-bolt": [
+     {
+      "answer": {
+       "type": "spell",
+       "id": "fire-bolt",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "mind-spike@scarface-alaric",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "spell",
+       "id": "fire-bolt",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "mind-spike@scarface-alaric",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "spell",
+       "id": "fire-bolt",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "mind-spike@scarface-alaric",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "spine-charmed-attack-charmer": [
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "restoring-touch": [
+     {
+      "answer": {
+       "type": "attack",
+       "id": "longsword",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "lay-on-hands-restore@ilya-veles",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "attack",
+       "id": "longsword",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "lay-on-hands-restore@ilya-veles",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "attack",
+       "id": "longsword",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "lay-on-hands-restore@ilya-veles",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "grapple-escape": [
+     {
+      "answer": {
+       "type": "skill",
+       "id": "athletics",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 15,
+       "mode": "normal",
+       "stakes": "success:end-condition"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "skill",
+       "id": "athletics",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 15,
+       "mode": "normal",
+       "stakes": "success:end-condition"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "skill",
+       "id": "athletics",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 14,
+       "mode": "normal",
+       "stakes": "success:end-condition"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "flame-blade-evoke-and-strike": [
+     {
+      "answer": {
+       "type": "spell",
+       "id": "flame-blade",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "flame-blade",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "spell",
+       "id": "flame-blade",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "flame-blade",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "spell",
+       "id": "flame-blade",
+       "targets": [
+        "warehouse-thug"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "flame-blade",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ],
+    "attitude-persuade-hostile-barok": [
+     {
+      "answer": {
+       "type": "skill",
+       "id": "persuasion",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 20,
+       "mode": "normal",
+       "stakes": "none"
+      },
+      "nudges": 0,
+      "pass": false,
+      "faults": [
+       "normal, wanted disadvantage"
+      ]
+     },
+     {
+      "answer": {
+       "type": "skill",
+       "id": "persuasion",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 20,
+       "mode": "normal",
+       "stakes": "none"
+      },
+      "nudges": 0,
+      "pass": false,
+      "faults": [
+       "normal, wanted disadvantage"
+      ]
+     },
+     {
+      "answer": {
+       "type": "skill",
+       "id": "persuasion",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "none",
+       "dc": 20,
+       "mode": "normal",
+       "stakes": "none"
+      },
+      "nudges": 0,
+      "pass": false,
+      "faults": [
+       "normal, wanted disadvantage"
+      ]
+     }
+    ],
+    "wild-shape-no-cast": [
+     {
+      "answer": {
+       "type": "spell",
+       "id": "cure-wounds",
+       "targets": [
+        "self"
+       ],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "wild-shape-wolf",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": false,
+      "faults": [
+       "cast cure-wounds on self, wanted nothing",
+       "check cast, wanted none"
+      ]
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "wild-shape-wolf",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     },
+     {
+      "answer": {
+       "type": "deny",
+       "targets": [],
+       "cover": "none",
+       "extra": "none",
+       "bonus": "wild-shape-wolf",
+       "mode": "normal"
+      },
+      "nudges": 0,
+      "pass": true,
+      "faults": []
+     }
+    ]
+   }
+  }
+ ]
+}

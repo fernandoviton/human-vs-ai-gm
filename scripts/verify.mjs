@@ -5,6 +5,7 @@ import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import { grade } from "../src/score.js"
 import { questions } from "../src/questions.mjs"
+import { NUDGES, promptFor, readAnswer } from "./eval.mjs"
 import { buildPage } from "./build.mjs"
 import { adapted, readSource } from "./source.mjs"
 
@@ -30,6 +31,24 @@ for (const q of data.questions) {
 const grapple = data.questions.find((q) => q.id === "grapple-escape")
 for (const [dc, pass] of [[12, false], [13, true], [17, true], [18, false]])
   assert.equal(grade(grapple.key, { ...blank, type: "skill", id: "acrobatics", dc, mode: "normal", stakes: "success:end-condition" }, grapple).pass, pass, `DC ${dc}`)
+// The models' saved answers grade the way they were scored, and their prompts don't give away what a person isn't shown.
+const evals = JSON.parse(readFileSync(new URL("../data/evals.json", import.meta.url), "utf8"))
+for (const m of evals.models) for (const q of data.questions) {
+  assert.equal(m.answers[q.id].length, evals.runs, `${m.name} hasn't finished ${q.id}`)
+  for (const a of m.answers[q.id]) {
+    if (a.answer) assert.deepEqual({ pass: a.pass, faults: a.faults }, JSON.parse(JSON.stringify(grade(q.key, a.answer, q))), `${m.name}, ${q.id}: graded differently now`)
+    else assert.ok(!a.pass && a.nudges === NUDGES)
+  }
+}
+for (const q of data.questions) {
+  const prompt = promptFor(q)
+  for (const hidden of [q.id, q.category, q.expected, q.why, ...q.present.map(([id]) => id).filter((id) => id.includes("-"))]) assert.ok(!prompt.includes(hidden), `${q.id}: the prompt shows "${hidden}"`)
+}
+const cart = data.questions.find((q) => q.id === "space-story-cover-cart")
+const shot = { ruling: "Weapon attack", pick: "longbow", targets: ["The clan leader"], cover: "Half" }
+assert.ok(grade(cart.key, readAnswer("```json\n" + JSON.stringify(shot) + "\n```", cart).answer, cart).pass)
+assert.ok(readAnswer("no idea", cart).need && readAnswer(JSON.stringify({ ...shot, pick: "Crossbow" }), cart).need && readAnswer(JSON.stringify({ ...shot, targets: [] }), cart).need)
+assert.ok(readAnswer(JSON.stringify({ ruling: "Skill check", pick: "Stealth", dc: 40, stakes: "Nothing but the story" }), cart).need)
 console.log(`${data.questions.length} questions: page is current, sample answers grade as expected`)
 
 const dir = process.argv[2]

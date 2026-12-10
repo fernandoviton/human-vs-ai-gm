@@ -5,13 +5,24 @@ import { questions } from "../src/questions.mjs"
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8")
 
-export function pageData() {
+/** Pass counts from data/evals.json, without the answers themselves. */
+function evalSummary() {
+  const { at, runs, models } = JSON.parse(read("data/evals.json"))
+  return { at, runs, models: models.map((m) => ({ name: m.name, passes: Object.fromEntries(Object.entries(m.answers).map(([id, list]) => [id, list.filter((a) => a.pass).length])) })) }
+}
+
+export function pageQuestions() {
+  return pageData(false).questions
+}
+
+export function pageData(withEvals = true) {
   const upstream = JSON.parse(read("data/upstream.json"))
   const bonusOf = ([id, label]) => { const [feature, target] = id.split("@"); return { id, label, feature, ...(target ? { target } : {}) } }
   return {
     commit: upstream.commit,
     release: upstream.release,
     models: upstream.models,
+    ...(withEvals ? { evals: evalSummary() } : {}),
     questions: questions.map(({ swap: _swap, right: _right, wrong: _wrong, usedAfterBonus, menu, ...q }) => {
       const { id: _id, ...source } = upstream.probes.find((p) => p.id === q.id)
       return {
@@ -30,7 +41,7 @@ export function pageData() {
 }
 
 export function buildPage() {
-  const script = [read("src/score.js"), read("src/app.js")].join("\n").replace(/^export /gm, "")
+  const script = [read("src/score.js"), read("src/choices.js"), read("src/app.js")].join("\n").replace(/^export /gm, "")
   const parts = { STYLE: read("src/style.css"), DATA: JSON.stringify(pageData()).replaceAll("<", "\\u003c"), SCRIPT: script }
   return read("src/template.html").replace(/\/\*(STYLE|DATA|SCRIPT)\*\//g, (_, name) => parts[name])
 }

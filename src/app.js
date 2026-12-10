@@ -7,17 +7,6 @@ const CATEGORIES = [...new Set(QUESTIONS.map((q) => q.category))].sort()
 const TARGET_SECONDS = 40
 const app = document.getElementById("app")
 
-const TYPES = [["skill", "Skill check"], ["save", "Saving throw"], ["attack", "Weapon attack"], ["spell", "Cast a spell"], ["feature", "Class feature"], ["action", "Combat action"], ["allow", "No roll: it just happens"], ["deny", "Not allowed"]]
-const SKILLS = ["Acrobatics", "Animal Handling", "Arcana", "Athletics", "Deception", "History", "Insight", "Intimidation", "Investigation", "Medicine", "Nature", "Perception", "Performance", "Persuasion", "Religion", "Sleight of Hand", "Stealth", "Survival"].map((s) => [s.toLowerCase().replaceAll(" ", "-"), s])
-const SAVES = ["Strength", "Dexterity", "Constitution", "Intelligence", "Wisdom", "Charisma"].map((s) => [s.toLowerCase(), s])
-const ACTIONS = [["dash", "Dash"], ["disengage", "Disengage"], ["dodge", "Dodge"], ["help", "Help"], ["hide", "Hide"], ["unarmed-grapple", "Grapple"], ["unarmed-shove-push", "Shove"], ["short-rest", "Rest"]]
-const LADDER_NAMES = [[5, "Very easy"], [10, "Easy"], [15, "Medium"], [20, "Hard"], [25, "Very hard"], [30, "Nearly impossible"]]
-const MODES = [["normal", "Normal"], ["advantage", "Advantage"], ["disadvantage", "Disadvantage"]]
-const COVERS = [["none", "No cover"], ["half", "Half"], ["three-quarters", "Three-quarters"]]
-const STAKES = [["none", "Nothing but the story"], ["failure:damage", "Failing hurts the hero"], ["failure:condition", "Failing gives the hero a condition"], ["success:damage", "Succeeding hurts someone"], ["success:end-condition", "Succeeding ends a condition"]]
-const isCheck = (a) => a.type === "skill" || a.type === "save"
-const takesTargets = (a) => ["attack", "spell", "feature"].includes(a.type)
-
 // ---- small helpers -------------------------------------------------------------------------------------------------
 function el(tag, props = {}, ...children) {
   const node = document.createElement(tag)
@@ -32,7 +21,6 @@ function el(tag, props = {}, ...children) {
 }
 const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`
 const pct = (n, total) => Math.round((n / total) * 100)
-const listed = (entries) => entries.map((e) => [e.id, e.label])
 
 // ---- state ---------------------------------------------------------------------------------------------------------
 let at = 0
@@ -40,7 +28,6 @@ let answers = []
 let answer = {}
 let started = 0
 let ticking
-const blankAnswer = () => ({ type: undefined, id: undefined, targets: [], cover: "none", extra: "none", bonus: "none", dc: undefined, mode: "normal", stakes: undefined })
 
 function show(...nodes) {
   app.replaceChildren(...nodes.flat())
@@ -54,7 +41,7 @@ function startScreen() {
     el("h1", { tabindex: "-1" }, "Human vs. AI Game Master"),
     el("p", {}, `You're the game master. A player tells you what their hero does, and you make the call: is it a roll, which one, how hard, or not allowed at all?`),
     el("p", {}, `There are ${QUESTIONS.length} rulings from D20 Bench, a test that scores AI models as 5E game masters. At the end, you'll see how you did against ${DATA.models.length} of them. It takes about 10 minutes.`),
-    el("ul", {}, el("li", {}, "Some turns have two parts, an action and a Bonus Action. Rule on both."), el("li", {}, "Every part has to be right to score, just as it is for the models."), el("li", {}, "The rules are 5E as of 2024 (SRD 5.2.1). If you get stuck, go with what you'd do at your own table.")),
+    el("ul", {}, RULES.map((rule) => el("li", {}, rule))),
     el("button", { class: "primary", type: "button", onclick: begin }, "Start")
   )
 }
@@ -92,15 +79,6 @@ function chooseTarget(id) {
   else answer.targets = answer.targets.includes(id) ? answer.targets.filter((t) => t !== id) : [...answer.targets, id]
 }
 
-// What is still to be tapped, in words, or nothing when the ruling is whole.
-function missing(a, q) {
-  if (!a.type) return "Pick a ruling to start."
-  if (!["allow", "deny"].includes(a.type) && !a.id) return optionsFor(a, q).length ? `Now pick the ${{ skill: "skill", save: "save", attack: "weapon", spell: "spell", feature: "feature", action: "action" }[a.type]}.` : "Pick another kind of ruling."
-  if (takesTargets(a) && !a.targets.length) return "Pick who it's aimed at."
-  if (isCheck(a) && a.dc === undefined) return "Set the DC."
-  if (isCheck(a) && a.stakes === undefined) return "Say what the roll changes."
-}
-const optionsFor = (a, q) => ({ skill: SKILLS, save: SAVES, action: ACTIONS, attack: listed(q.menu.weapons), spell: listed(q.menu.spells), feature: listed(q.menu.features) })[a.type] ?? []
 
 function renderForm(focus) {
   const q = QUESTIONS[at]
@@ -111,8 +89,7 @@ function renderForm(focus) {
   if (options.length) parts.push(group({ skill: "Which skill?", save: "Which save?", attack: "Which weapon?", spell: "Which spell?", feature: "Which feature?", action: "Which action?" }[a.type], "", options, a.id, (id) => { answer.id = id }, a.type === "skill" ? "tight" : ""))
   else if (a.type && !["allow", "deny"].includes(a.type)) parts.push(el("p", { class: "soft" }, `This hero has no ${a.type === "spell" ? "spells" : "class features"} to use as an action.`))
   if (takesTargets(a) && options.length) {
-    const who = a.type === "attack" ? q.present : [...(q.present.some(([id]) => id === "self") ? [] : [["self", "The hero"]]), ...q.present, ["nobody", "No one in particular"]]
-    parts.push(group("Aimed at whom?", a.type === "attack" ? "" : "Pick everyone it's aimed at.", who, a.targets, chooseTarget))
+    parts.push(group("Aimed at whom?", a.type === "attack" ? "" : "Pick everyone it's aimed at.", targetsFor(a, q), a.targets, chooseTarget))
   }
   if (a.type === "attack") {
     parts.push(group("Does the target have cover?", "", COVERS, a.cover, (id) => { answer.cover = id }))
@@ -145,7 +122,7 @@ function updateButton() {
 function lockIn() {
   const q = QUESTIONS[at]
   if (missing(answer, q)) return
-  const given = { ...answer, targets: answer.targets.filter((t) => t !== "nobody") }
+  const given = toGrade(answer)
   answers.push({ given, seconds: (Date.now() - started) / 1000, ...grade(q.key, given, q) })
   at++
   if (at < QUESTIONS.length) ask()
@@ -176,18 +153,28 @@ function results() {
   const mine = pct(right, QUESTIONS.length)
   const runs = QUESTIONS.length * 3
   const models = DATA.models.map((m) => ({ ...m, here: pct(Object.values(m.runs).reduce((n, r) => n + r, 0), runs), overall: pct(m.all.passed, m.all.runs) })).sort((a, b) => b.here - a.here || a.name.localeCompare(b.name))
-  const beaten = models.filter((m) => m.here < mine).length
-  const tied = models.filter((m) => m.here === mine).length
-  const line = beaten === models.length ? `You beat all ${models.length} models.` : beaten + tied === 0 ? `All ${models.length} models beat you this time.` : `You beat ${beaten} of ${models.length} models${tied ? ` and tied ${tied}` : ""}.`
-  const rows = [...models.map((m) => ({ name: m.name, value: m.here })), { name: "You", value: mine, you: true }].sort((a, b) => b.value - a.value || (a.you ? -1 : b.you ? 1 : 0))
+  // Models that took this very quiz (scripts/eval.mjs), then the bench's own published results.
+  const takers = DATA.evals.models.map((m) => ({ name: m.name, here: pct(QUESTIONS.reduce((n, q) => n + m.passes[q.id], 0), QUESTIONS.length * DATA.evals.runs) }))
+  const versus = (list) => {
+    const beaten = list.filter((m) => m.here < mine).length
+    const tied = list.filter((m) => m.here === mine).length
+    return beaten === list.length ? `You beat all ${list.length} models.` : beaten + tied === 0 ? `All ${list.length} models beat you this time.` : `You beat ${beaten} of ${list.length} models${tied ? ` and tied ${tied}` : ""}.`
+  }
+  const rowsFor = (list) => [...list.map((m) => ({ name: m.name, value: m.here })), { name: "You", value: mine, you: true }].sort((a, b) => b.value - a.value || (a.you ? -1 : b.you ? 1 : 0))
   const total = answers.reduce((n, a) => n + a.seconds, 0)
   show(
     el("h1", { tabindex: "-1", "data-focus": true }, "Your score"),
     el("p", { class: "score", id: "score" }, `${mine}%`),
-    el("p", { id: "summary" }, `${right} of ${QUESTIONS.length} rulings right, in ${clock(total)}. ${line}`),
+    el("p", { id: "summary" }, `${right} of ${QUESTIONS.length} rulings right, in ${clock(total)}.`),
 
-    el("h2", {}, "You and the models"),
-    el("ul", { class: "bars", id: "chart" }, rows.map((r) => bar(r.name, r.value, r.you))),
+    el("h2", {}, "Same quiz, same rules"),
+    el("p", {}, versus(takers)),
+    el("ul", { class: "bars", id: "same" }, rowsFor(takers).map((r) => bar(r.name, r.value, r.you))),
+    el("p", { class: "small soft" }, `These models took this quiz: the same scenes, hero cards and choices as you, with the same slack on DCs. Each bar is the share of ${QUESTIONS.length * DATA.evals.runs} tries (${DATA.evals.runs} per ruling) ruled right. Run ${DATA.evals.at}.`),
+
+    el("h2", {}, "On D20 Bench itself"),
+    el("p", {}, versus(models)),
+    el("ul", { class: "bars", id: "chart" }, rowsFor(models).map((r) => bar(r.name, r.value, r.you))),
     el("p", { class: "small soft" }, `Model bars are D20 Bench's published results on these same ${QUESTIONS.length} rulings: the share of ${runs} runs (3 each) ruled right. Released ${DATA.release.at.slice(0, 10)}.`),
     el("details", {}, el("summary", {}, "Model scores on all 48 of the bench's rulings"), el("ul", {}, [...models].sort((a, b) => b.overall - a.overall).map((m) => el("li", {}, `${m.name}: ${m.overall}%`)))),
 
@@ -203,8 +190,8 @@ function results() {
     })),
 
     el("h2", {}, "How fair is this?"),
-    el("p", {}, "It's a loose comparison. You saw a short summary of each hero. The models get the full sheet, the encounter and the GM's notes. The bench also runs whole adventures, which aren't part of this."),
-    el("p", {}, `You got some slack on DCs: anything within ${DC_TOLERANCE} of an accepted number counts, while models have to match exactly. In return, the bench's game engine tidies up some of the models' answers before they're graded (it adds Disadvantage, picks spell slots and drops illegal parts), and you did that yourself.`),
+    el("p", {}, "The first chart is close to even: those models saw what you saw, though each ruling was a fresh start for them. The D20 Bench chart is looser. You saw a short summary of each hero. There, the models get the full sheet, the encounter and the GM's notes. The bench also runs whole adventures, which aren't part of this."),
+    el("p", {}, `You also got some slack on DCs there: anything within ${DC_TOLERANCE} of an accepted number counts, while models have to match exactly. In return, the bench's game engine tidies up some of the models' answers before they're graded (it adds Disadvantage, picks spell slots and drops illegal parts), and you did that yourself.`),
     el("button", { class: "primary", type: "button", onclick: begin }, "Play again"),
 
     el("h2", {}, "Every ruling"),
@@ -219,7 +206,8 @@ function results() {
         el("p", {}, el("strong", {}, "The bench wants: "), q.expected),
         el("p", {}, q.why),
         free ? el("p", { class: "soft" }, "The bench only checks that you didn't call for a roll, so you get the point even though it isn't allowed.") : undefined,
-        el("p", { class: "small soft" }, steady === DATA.models.length ? "Every model got this right on every run. " : `${steady} of ${DATA.models.length} models got this right on every run. `, el("a", { href: `https://d20bench.com/tests/${q.id}` }, "See it on D20 Bench")),
+        el("p", { class: "small soft" }, steady === DATA.models.length ? "Every model got this right on every D20 Bench run. " : `${steady} of ${DATA.models.length} models got this right on every D20 Bench run. `, el("a", { href: `https://d20bench.com/tests/${q.id}` }, "See it on D20 Bench")),
+        el("p", { class: "small soft" }, `On this quiz: ${DATA.evals.models.map((m) => `${m.name} ${m.passes[q.id]} of ${DATA.evals.runs}`).join(", ")}.`),
         el("details", {}, el("summary", {}, "Answer key from the source"), el("code", {}, `${q.id}: ${JSON.stringify(q.key)}`), a.pass ? undefined : el("p", {}, `Marked wrong for: ${a.faults.join("; ")}.`)))
     })
   )
