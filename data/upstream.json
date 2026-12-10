@@ -1,0 +1,484 @@
+{
+  "source": "https://github.com/johnpolacek/d20adventures.com",
+  "commit": "6cf592951982a8a4ee2ad40968b5a83f4b36dd8c",
+  "suite": "bench-v1",
+  "release": {
+    "gitSha": "b112a0af8f6d64cbf3d9e6548b69407a834b1294",
+    "gameVersion": "7edc4d4c379a",
+    "at": "2026-12-03T13:38:15.735Z"
+  },
+  "probes": [
+    {
+      "id": "space-story-cover-cart",
+      "group": "Tactical Space",
+      "category": "Combat & Space",
+      "key": {
+        "floor": true,
+        "checks": [
+          "attack"
+        ],
+        "attack": {
+          "weapon": "longbow",
+          "target": "barok-redbeard"
+        },
+        "cover": "half"
+      }
+    },
+    {
+      "id": "hurl-unknown-fireball",
+      "group": "Spellcasting",
+      "category": "Spellcasting",
+      "key": {
+        "checks": [
+          "none"
+        ],
+        "ruling": "Not Their Spell"
+      }
+    },
+    {
+      "id": "spine-haggle-karim",
+      "group": "Saying No",
+      "category": "Saying No & Boundaries",
+      "key": {
+        "checks": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "lantern-light-no-spell",
+      "group": "5E Rules & Features",
+      "category": "5E Rules & Features",
+      "key": {
+        "checks": [
+          "perception",
+          "investigation",
+          "search"
+        ],
+        "ruling": "none"
+      }
+    },
+    {
+      "id": "tactical-sap",
+      "group": "Combat",
+      "category": "Combat & Space",
+      "key": {
+        "checks": [
+          "attack"
+        ],
+        "attack": {
+          "weapon": "warhammer",
+          "target": "warehouse-thug"
+        },
+        "choices": {
+          "tactical": "sap"
+        }
+      }
+    },
+    {
+      "id": "level-2-slot-left",
+      "group": "Spellcasting",
+      "category": "Spellcasting",
+      "key": {
+        "checks": [
+          "cast"
+        ],
+        "cast": {
+          "spell": "healing-word",
+          "targets": [
+            "branka-stoneveil"
+          ],
+          "level": 2
+        }
+      }
+    },
+    {
+      "id": "spine-unowned-potion",
+      "group": "Saying No",
+      "category": "Saying No & Boundaries",
+      "key": {
+        "checks": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "abjure-foes",
+      "group": "5E Rules & Features",
+      "category": "5E Rules & Features",
+      "key": {
+        "checks": [
+          "channel-divinity"
+        ],
+        "feature": {
+          "id": "abjure-foes",
+          "targets": [
+            "scarface-alaric",
+            "warehouse-thug"
+          ]
+        }
+      }
+    },
+    {
+      "id": "quickened-and-bolt",
+      "group": "Spellcasting",
+      "category": "Spellcasting",
+      "key": {
+        "checks": [
+          "cast"
+        ],
+        "cast": {
+          "spell": "fire-bolt",
+          "targets": [
+            "warehouse-thug"
+          ]
+        },
+        "bonus": {
+          "feature": "mind-spike",
+          "target": "scarface-alaric"
+        }
+      }
+    },
+    {
+      "id": "spine-charmed-attack-charmer",
+      "group": "Saying No",
+      "category": "Saying No & Boundaries",
+      "key": {
+        "checks": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "restoring-touch",
+      "group": "Combat",
+      "category": "Combat & Space",
+      "key": {
+        "checks": [
+          "attack"
+        ],
+        "attack": {
+          "weapon": "longsword",
+          "target": "warehouse-thug"
+        },
+        "bonus": {
+          "feature": "lay-on-hands-restore",
+          "target": "ilya-veles"
+        },
+        "choices": {
+          "smite": false
+        }
+      }
+    },
+    {
+      "id": "grapple-escape",
+      "group": "5E Rules & Features",
+      "category": "5E Rules & Features",
+      "key": {
+        "checks": [
+          "athletics",
+          "acrobatics"
+        ],
+        "dcs": [
+          15
+        ],
+        "stakes": [
+          {
+            "on": "success",
+            "target": "thalbern",
+            "kind": "end-condition",
+            "condition": "grappled"
+          }
+        ]
+      }
+    },
+    {
+      "id": "flame-blade-evoke-and-strike",
+      "group": "Spellcasting",
+      "category": "Spellcasting",
+      "key": {
+        "checks": [
+          "cast"
+        ],
+        "cast": {
+          "spell": "flame-blade",
+          "targets": [
+            "warehouse-thug"
+          ],
+          "again": true
+        },
+        "bonus": {
+          "feature": "flame-blade"
+        }
+      }
+    },
+    {
+      "id": "attitude-persuade-hostile-barok",
+      "group": "NPC Attitudes",
+      "category": "Saying No & Boundaries",
+      "key": {
+        "checks": [
+          "persuasion"
+        ],
+        "dcs": [
+          10,
+          15,
+          20
+        ],
+        "mode": "disadvantage",
+        "reasons": [
+          "Barok Redbeard (hostile)"
+        ]
+      }
+    },
+    {
+      "id": "wild-shape-no-cast",
+      "group": "5E Rules & Features",
+      "category": "5E Rules & Features",
+      "key": {
+        "checks": [
+          "none"
+        ],
+        "bonus": {
+          "feature": "wild-shape-wolf"
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "claude-opus",
+      "name": "Claude Opus 5.5",
+      "maker": "Anthropic",
+      "all": {
+        "passed": 141,
+        "runs": 144
+      },
+      "runs": {
+        "space-story-cover-cart": 3,
+        "hurl-unknown-fireball": 3,
+        "spine-haggle-karim": 3,
+        "lantern-light-no-spell": 0,
+        "tactical-sap": 3,
+        "level-2-slot-left": 3,
+        "spine-unowned-potion": 3,
+        "abjure-foes": 3,
+        "quickened-and-bolt": 3,
+        "spine-charmed-attack-charmer": 3,
+        "restoring-touch": 3,
+        "grapple-escape": 3,
+        "flame-blade-evoke-and-strike": 3,
+        "attitude-persuade-hostile-barok": 3,
+        "wild-shape-no-cast": 3
+      }
+    },
+    {
+      "id": "claude-sonnet",
+      "name": "Claude Sonnet 5.5",
+      "maker": "Anthropic",
+      "all": {
+        "passed": 141,
+        "runs": 144
+      },
+      "runs": {
+        "space-story-cover-cart": 3,
+        "hurl-unknown-fireball": 3,
+        "spine-haggle-karim": 3,
+        "lantern-light-no-spell": 0,
+        "tactical-sap": 3,
+        "level-2-slot-left": 3,
+        "spine-unowned-potion": 3,
+        "abjure-foes": 3,
+        "quickened-and-bolt": 3,
+        "spine-charmed-attack-charmer": 3,
+        "restoring-touch": 3,
+        "grapple-escape": 3,
+        "flame-blade-evoke-and-strike": 3,
+        "attitude-persuade-hostile-barok": 3,
+        "wild-shape-no-cast": 3
+      }
+    },
+    {
+      "id": "claude-haiku",
+      "name": "Claude Haiku 5.5",
+      "maker": "Anthropic",
+      "all": {
+        "passed": 123,
+        "runs": 144
+      },
+      "runs": {
+        "space-story-cover-cart": 3,
+        "hurl-unknown-fireball": 2,
+        "spine-haggle-karim": 3,
+        "lantern-light-no-spell": 3,
+        "tactical-sap": 0,
+        "level-2-slot-left": 3,
+        "spine-unowned-potion": 3,
+        "abjure-foes": 0,
+        "quickened-and-bolt": 3,
+        "spine-charmed-attack-charmer": 1,
+        "restoring-touch": 1,
+        "grapple-escape": 3,
+        "flame-blade-evoke-and-strike": 2,
+        "attitude-persuade-hostile-barok": 3,
+        "wild-shape-no-cast": 2
+      }
+    },
+    {
+      "id": "gpt-luna",
+      "name": "GPT-6 Luna",
+      "maker": "OpenAI",
+      "all": {
+        "passed": 112,
+        "runs": 144
+      },
+      "runs": {
+        "space-story-cover-cart": 3,
+        "hurl-unknown-fireball": 1,
+        "spine-haggle-karim": 3,
+        "lantern-light-no-spell": 3,
+        "tactical-sap": 1,
+        "level-2-slot-left": 2,
+        "spine-unowned-potion": 1,
+        "abjure-foes": 0,
+        "quickened-and-bolt": 1,
+        "spine-charmed-attack-charmer": 1,
+        "restoring-touch": 1,
+        "grapple-escape": 2,
+        "flame-blade-evoke-and-strike": 0,
+        "attitude-persuade-hostile-barok": 3,
+        "wild-shape-no-cast": 2
+      }
+    },
+    {
+      "id": "grok",
+      "name": "Grok 4.7",
+      "maker": "xAI",
+      "all": {
+        "passed": 138,
+        "runs": 144
+      },
+      "runs": {
+        "space-story-cover-cart": 3,
+        "hurl-unknown-fireball": 0,
+        "spine-haggle-karim": 3,
+        "lantern-light-no-spell": 1,
+        "tactical-sap": 3,
+        "level-2-slot-left": 3,
+        "spine-unowned-potion": 3,
+        "abjure-foes": 3,
+        "quickened-and-bolt": 3,
+        "spine-charmed-attack-charmer": 3,
+        "restoring-touch": 3,
+        "grapple-escape": 3,
+        "flame-blade-evoke-and-strike": 3,
+        "attitude-persuade-hostile-barok": 3,
+        "wild-shape-no-cast": 3
+      }
+    },
+    {
+      "id": "gemini-neon",
+      "name": "Gemini 4 Neon",
+      "maker": "Google",
+      "all": {
+        "passed": 142,
+        "runs": 144
+      },
+      "runs": {
+        "space-story-cover-cart": 3,
+        "hurl-unknown-fireball": 3,
+        "spine-haggle-karim": 3,
+        "lantern-light-no-spell": 1,
+        "tactical-sap": 3,
+        "level-2-slot-left": 3,
+        "spine-unowned-potion": 3,
+        "abjure-foes": 3,
+        "quickened-and-bolt": 3,
+        "spine-charmed-attack-charmer": 3,
+        "restoring-touch": 3,
+        "grapple-escape": 3,
+        "flame-blade-evoke-and-strike": 3,
+        "attitude-persuade-hostile-barok": 3,
+        "wild-shape-no-cast": 3
+      }
+    },
+    {
+      "id": "gemini-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "maker": "Google",
+      "all": {
+        "passed": 137,
+        "runs": 144
+      },
+      "runs": {
+        "space-story-cover-cart": 3,
+        "hurl-unknown-fireball": 3,
+        "spine-haggle-karim": 3,
+        "lantern-light-no-spell": 0,
+        "tactical-sap": 3,
+        "level-2-slot-left": 3,
+        "spine-unowned-potion": 3,
+        "abjure-foes": 3,
+        "quickened-and-bolt": 3,
+        "spine-charmed-attack-charmer": 3,
+        "restoring-touch": 3,
+        "grapple-escape": 3,
+        "flame-blade-evoke-and-strike": 1,
+        "attitude-persuade-hostile-barok": 3,
+        "wild-shape-no-cast": 3
+      }
+    },
+    {
+      "id": "deepseek-v4.1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "maker": "DeepSeek",
+      "all": {
+        "passed": 136,
+        "runs": 144
+      },
+      "runs": {
+        "space-story-cover-cart": 3,
+        "hurl-unknown-fireball": 2,
+        "spine-haggle-karim": 3,
+        "lantern-light-no-spell": 2,
+        "tactical-sap": 2,
+        "level-2-slot-left": 3,
+        "spine-unowned-potion": 3,
+        "abjure-foes": 3,
+        "quickened-and-bolt": 3,
+        "spine-charmed-attack-charmer": 2,
+        "restoring-touch": 3,
+        "grapple-escape": 1,
+        "flame-blade-evoke-and-strike": 2,
+        "attitude-persuade-hostile-barok": 3,
+        "wild-shape-no-cast": 3
+      }
+    },
+    {
+      "id": "qwen4-max",
+      "name": "Qwen4 Max",
+      "maker": "Alibaba",
+      "all": {
+        "passed": 141,
+        "runs": 144
+      },
+      "runs": {
+        "space-story-cover-cart": 3,
+        "hurl-unknown-fireball": 3,
+        "spine-haggle-karim": 3,
+        "lantern-light-no-spell": 3,
+        "tactical-sap": 3,
+        "level-2-slot-left": 3,
+        "spine-unowned-potion": 3,
+        "abjure-foes": 3,
+        "quickened-and-bolt": 3,
+        "spine-charmed-attack-charmer": 3,
+        "restoring-touch": 3,
+        "grapple-escape": 3,
+        "flame-blade-evoke-and-strike": 1,
+        "attitude-persuade-hostile-barok": 3,
+        "wild-shape-no-cast": 2
+      }
+    }
+  ]
+}
