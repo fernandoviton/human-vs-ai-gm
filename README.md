@@ -21,7 +21,7 @@ node scripts/verify.mjs ../d20-source        # compare every key, action and sco
 
 `scripts/extract.mjs <source>` refreshes `data/upstream.json` from a newer checkout.
 
-**Before putting it online:** set `SOURCE_URL` in `src/template.html` to this repository's URL, rebuild, and commit. The AGPL (section 13) requires a hosted copy to offer its source.
+**If you host your own copy:** set `SOURCE_URL` in `src/template.html` to your repository's URL, rebuild, and commit. The AGPL (section 13) requires a hosted copy to offer its source.
 
 ## What came from D20 Bench
 
